@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://chhiye1r3mxyd"]
+
+[ext_resource type="PackedScene" uid="uid://bjvvc4yryfqdq" path="res://scenes/Player.tscn" id="1_bswci"]
+[ext_resource type="PackedScene" uid="uid://dux70gsmw7ob" path="res://scenes/world_1.tscn" id="2_rus8k"]
+[ext_resource type="PackedScene" uid="uid://gbrgsc2pxn8l" path="res://scenes/area_trigger.tscn" id="3_rus8k"]
+
+[node name="Level1" type="Node3D" unique_id=186826330]
+
+[node name="Player" parent="." unique_id=1523267971 instance=ExtResource("1_bswci")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.672705)
+
+[node name="World1" parent="." unique_id=1578670916 instance=ExtResource("2_rus8k")]
+
+[node name="AreaTrigger" parent="." unique_id=163649791 instance=ExtResource("3_rus8k")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, -42.043457)
+sceneName = "level_1"
+
+[node name="AreaTrigger2" parent="." unique_id=1821255327 instance=ExtResource("3_rus8k")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -15.318672, -14.229553)
+sceneName = "level_1"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1109059339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.137982)
+omni_range = 20.0

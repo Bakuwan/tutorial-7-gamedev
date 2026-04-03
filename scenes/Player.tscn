@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bjvvc4yryfqdq"]
+
+[ext_resource type="Script" uid="uid://ds414wc071b5l" path="res://scripts/player.gd" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://0k73ffyqy611" path="res://scenes/ray_cast_3d.gd" id="2_v6fml"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_v6fml"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3li8b"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1523267971]
+script = ExtResource("1_p0vlq")
+walk_speed = 5.0
+sprint_speed = 10.0
+crouch_speed = 2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1124663913]
+mesh = SubResource("CapsuleMesh_v6fml")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1753707608]
+shape = SubResource("CapsuleShape3D_3li8b")
+
+[node name="Head" type="Node3D" parent="." unique_id=147610259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9481917, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1867137940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0026874542, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1803471290]
+target_position = Vector3(0, -5, -5)
+script = ExtResource("2_v6fml")

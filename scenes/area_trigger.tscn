@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://gbrgsc2pxn8l"]
+
+[ext_resource type="Script" uid="uid://4nnd48ebdmih" path="res://goal_area.gd" id="1_q5v47"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ec5bx"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_0vssc"]
+
+[node name="AreaTrigger" type="Area3D" unique_id=163649791]
+script = ExtResource("1_q5v47")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=377656832]
+shape = SubResource("SphereShape3D_ec5bx")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=419738126]
+mesh = SubResource("SphereMesh_0vssc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
